@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ConeGotchi</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+  <style>
+    body { display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #fdf6e3; font-family: sans-serif; }
+    canvas { cursor: pointer; }
+  </style>
+</head>
+<body>
+<script>
+let catImg;
+let clickCount = 0;
+let wiggle = 0;
+
+function preload() {
+  catImg = loadImage('https://i.imgur.com/vXayWZB.png'); // placeholder cat image
+}
+
+function setup() {
+  createCanvas(400, 400);
+  clickCount = Number(localStorage.getItem('clickCount')) || 0;
+  textAlign(CENTER, CENTER);
+  textSize(18);
+}
+
+function draw() {
+  background(253, 246, 227);
+
+  // Cat wiggle animation
+  push();
+  translate(width/2 + sin(wiggle) * 5, height/2);
+  imageMode(CENTER);
+  image(catImg, 0, 0, 200, 200);
+  pop();
+
+  // Text
+  fill(50);
+  text(`Good morning! Click the Cone!`, width/2, 50);
+  text(`Your love clicks: ${clickCount}`, width/2, height - 50);
+
+  wiggle += 0.1;
+}
+
+function mousePressed() {
+  // If clicked inside cat bounds
+  if (dist(mouseX, mouseY, width/2, height/2) < 100) {
+    clickCount++;
+    localStorage.setItem('clickCount', clickCount);
+
+    // quick fun animation
+    wiggle += 0.5;
+  }
+}
+</script>
+</body>
+</html>
